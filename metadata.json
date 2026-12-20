@@ -1,0 +1,6 @@
+{
+  "name": "Fire Fox Play",
+  "description": "Play fast viral mini-games, read upcoming game news, and track your score history on Fire Fox Play.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

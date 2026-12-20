@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-fox: #EA580C;
+  --color-fox-hover: #C2410C;
+  --color-ink: #111318;
+  --color-muted: #525866;
+  --color-canvas: #F6F7F9;
+  --color-surface: #FFFFFF;
+  --color-hairline: #E4E7EC;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #F6F7F9;
+  color: #111318;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #F6F7F9;
+  color: #111318;
+  overflow-x: clip;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Smooth game tile pop using compositor-only transform/opacity */
+@keyframes tilePop {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.65;
+  }
+  65% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-tile-pop {
+  animation: tilePop 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes stageIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-stage-in {
+  animation: stageIn 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.game-stroke-text {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px rgba(15, 23, 42, 0.72);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
